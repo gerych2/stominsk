@@ -1,0 +1,5 @@
+# настройки редакторов и системы
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АвтоГидроСистемы — СТО в Минске, ремонт рулевого управления</title>
+<meta name="description" content="Специализированная мастерская по ремонту рулевого управления в Минске. Проверка рулевых реек на стенде, ремонт подвески и тормозов, антикор. ул. Уручская, 23/19.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1215; --ink2:#171b20; --line:#2a3037; --paper:#f4f1ea; --paper2:#e9e5db;
+  --yellow:#ffc400; --blue:#1589cf; --mute:#9aa3ad;
+  --h:'Oswald',Impact,sans-serif; --b:'Onest',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--ink);color:#e8ebee;line-height:1.55;font-size:17px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--h);text-transform:uppercase;line-height:1.02;letter-spacing:.01em;font-weight:600}
+
+/* hazard stripe — привет от старого сайта */
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,var(--ink) 18px 36px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(15,18,21,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:36px;height:76px}
+.logo{background:#fff;padding:5px 12px;border-radius:4px;flex:none}
+.logo img{height:38px}
+nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
+nav a{opacity:.8;transition:.2s}
+nav a:hover{opacity:1;color:var(--yellow)}
+.tel{font-family:var(--h);font-size:21px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--h);text-transform:uppercase;font-weight:600;letter-spacing:.04em;font-size:17px;padding:15px 28px;border-radius:3px;transition:transform .2s,background .2s}
+.btn.y{background:var(--yellow);color:#111}
+.btn.y:hover{background:#ffd23d;transform:translateY(-2px)}
+.btn.o{border:1.5px solid #4a525b;color:#fff}
+.btn.o:hover{border-color:var(--yellow);color:var(--yellow)}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:140px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(https://stominsk.by/images/main-banner.jpg) 70% center/cover;filter:grayscale(.35) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 8%,rgba(15,18,21,.82) 45%,rgba(15,18,21,.15) 100%),linear-gradient(0deg,var(--ink) 0,transparent 35%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.kicker{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
+.kicker::before{content:"";display:inline-block;width:34px;height:2px;background:var(--yellow);vertical-align:middle;margin-right:12px}
+.hero h1{font-size:clamp(46px,7.4vw,108px);max-width:880px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{max-width:540px;margin:28px 0 36px;font-size:19px;color:#c9cfd5}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid #ffffff26}
+.facts div{padding:22px 24px 0 0}
+.facts b{display:block;font-family:var(--h);font-size:30px;font-weight:600;color:#fff;text-transform:uppercase;line-height:1.1}
+.facts span{font-size:14.5px;color:var(--mute)}
+
+/* sections */
+section{padding:112px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(36px,5vw,68px);max-width:760px}
+.sec-head p{max-width:380px;color:var(--mute)}
+.light{background:var(--paper);color:#14181c}
+.light .sec-head p{color:#5d646c}
+
+/* direction rows */
+.dir{border-top:1px solid var(--line)}
+.dir a{display:grid;grid-template-columns:90px 1fr 1.1fr 60px;gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.dir a:hover{background:var(--ink2);padding-left:18px;padding-right:18px}
+.dir i{font-style:normal;font-family:var(--h);font-size:22px;color:var(--yellow)}
+.dir h3{font-size:clamp(28px,3.6vw,48px)}
+.dir p{color:var(--mute);font-size:16px}
+.dir .arr{font-size:30px;color:var(--yellow);justify-self:end;transition:transform .25s}
+.dir a:hover .arr{transform:translateX(6px)}
+
+/* stand */
+.stand{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.stand h2{font-size:clamp(36px,4.6vw,62px);margin-bottom:26px}
+.stand p{color:#4b5259;margin-bottom:18px;max-width:520px}
+.steps{counter-reset:s;display:grid;gap:0}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:64px 1fr;padding:26px 0;border-bottom:1px solid #cfc9bb}
+.steps li:first-child{border-top:1px solid #cfc9bb}
+.steps li::before{content:"0" counter(s);font-family:var(--h);font-size:34px;font-weight:600;color:#b58b00}
+.steps b{display:block;font-family:var(--h);text-transform:uppercase;font-size:23px;font-weight:600;margin-bottom:3px}
+.steps span{color:#5d646c;font-size:16px}
+
+/* offers */
+.offers{background:var(--yellow);color:#111;position:relative;padding:0}
+.offers .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.offer{padding:84px 48px 84px 0}
+.offer+.offer{padding:84px 0 84px 48px;border-left:2px solid #111}
+.offer small{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.offer h3{font-size:clamp(40px,5vw,72px);margin:14px 0 14px}
+.offer p{max-width:380px;font-size:16px}
+.note{font-size:14px;margin-top:20px;padding-top:16px;border-top:1px solid #11111140;max-width:420px}
+
+/* prices */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.tabs button{font:600 15px var(--b);padding:11px 20px;border-radius:40px;background:transparent;color:#cfd4d9;border:1.5px solid var(--line);cursor:pointer;transition:.2s}
+.tabs button:hover{border-color:#5b646e}
+.tabs button.on{background:var(--yellow);border-color:var(--yellow);color:#111}
+.prices{display:none;columns:2;column-gap:64px}
+.prices.on{display:block}
+.prices li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:16px}
+.prices li span{flex:1}
+.prices li b{font-family:var(--h);font-size:20px;font-weight:600;white-space:nowrap;color:var(--yellow)}
+.prices li b small{font:500 13px var(--b);color:var(--mute);margin-right:4px}
+.fine{margin-top:26px;color:var(--mute);font-size:14.5px}
+
+/* b2b + halva */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{padding:44px;border:1px solid var(--line);background:var(--ink2);border-radius:4px}
+.box h3{font-size:34px;margin-bottom:14px}
+.box p{color:var(--mute);margin-bottom:24px}
+.box .btn{padding:13px 22px;font-size:15px}
+.halva{display:inline-block;background:#ff4c3b;color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 12px;border-radius:3px;margin-bottom:16px;text-transform:uppercase}
+
+/* vacancies */
+.vac{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.vac article{padding:36px;background:#fff;border-radius:4px;border-top:4px solid #14181c}
+.vac h3{font-size:30px;margin-bottom:14px}
+.vac p{font-size:15.5px;color:#4b5259;margin-bottom:10px}
+.vac b{color:#14181c}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.contact h2{font-size:clamp(40px,6vw,88px);margin-bottom:30px}
+.contact h2 em{font-style:normal;color:var(--yellow)}
+.rows{display:grid;gap:26px}
+.rows div{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.rows small{display:block;color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.rows b{font-family:var(--h);font-size:30px;font-weight:600;letter-spacing:.02em}
+footer{padding:34px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  nav,.tel{display:none}
+  .burger{display:block;margin-left:auto;background:none;border:0;color:#fff;font-size:30px}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--ink);padding:24px 28px;gap:18px;border-bottom:1px solid var(--line)}
+  .facts{grid-template-columns:1fr}
+  .dir a{grid-template-columns:50px 1fr 30px}.dir p{display:none}
+  .stand,.contact,.two,.vac,.offers .wrap{grid-template-columns:1fr}
+  .stand{gap:40px}
+  .offer,.offer+.offer{padding:56px 0;border-left:0}
+  .offer+.offer{border-top:2px solid #111}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .prices{columns:1}
+  section{padding:76px 0}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="logo" href="#"><img src="https://stominsk.by/images/logo.png" alt="АвтоГидроСистемы СТО"></a>
+    <nav id="nav">
+      <a href="#napravleniya">Услуги</a>
+      <a href="#stend">Как работаем</a>
+      <a href="#ceny">Цены</a>
+      <a href="#vakansii">Вакансии</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+375298995886">+375 29 899-58-86</a>
+    <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:64px">
+  <div class="wrap">
+    <span class="kicker">СТО в Минске · ул. Уручская, 23/19</span>
+    <h1>Рулевое управление <em>починим без догадок</em></h1>
+    <p class="lead">Мы мастерская, которая специализируется на рулевых рейках и насосах ГУР. Узел проверяем на стенде отдельно от автомобиля — это сокращает сроки ремонта.</p>
+    <div class="cta">
+      <a class="btn y" href="tel:+375298995886">Позвонить →</a>
+      <a class="btn o" href="viber://chat?number=%2B375296110564">Написать в Viber</a>
+    </div>
+    <div class="facts">
+      <div><b>Стенд</b><span>проверка рулевой рейки отдельно от автомобиля</span></div>
+      <div><b>Бесплатно</b><span>диагностика подвески и рулевой рейки для будущих клиентов</span></div>
+      <div><b>В реестре с 2019</b><span>«Реестр бытовых услуг РБ» № 000000082960</span></div>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section id="napravleniya">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Чем мы занимаемся</h2>
+      <p>Главное направление — рулевое. Остальное делаем так же аккуратно, чтобы вам не ездить по разным мастерским.</p>
+    </div>
+    <div class="dir rv">
+      <a href="#ceny"><i>01</i><h3>Рулевое управление</h3><p>Диагностика, ремонт реек и насосов ГУР, трубок и шлангов, рулевого редуктора. Монтаж и демонтаж агрегатов.</p><span class="arr">→</span></a>
+      <a href="#ceny"><i>02</i><h3>Подвеска, тормоза, ТО</h3><p>Ступичные подшипники, рычаги, амортизаторы, колодки и диски, масло и ремни ГРМ, выхлопная система.</p><span class="arr">→</span></a>
+      <a href="#ceny"><i>03</i><h3>Кузов и антикор</h3><p>Обработка днища и скрытых полостей, ремонт порогов, арок и днища. Без покраски — готовим кузов к ней.</p><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="stend">
+  <div class="wrap stand">
+    <div class="rv">
+      <span class="kicker" style="color:#8a6a00">Наш подход</span>
+      <h2>Сначала разобраться, потом чинить</h2>
+      <p>Перед ремонтом осматриваем машину и находим причину неисправности. Дальше обсуждаем варианты и примерную стоимость — решение всегда за вами.</p>
+      <p>Рулевую рейку и другие узлы можно привезти без автомобиля: у нас есть своё оборудование, чтобы проверить деталь и оценить качество ремонта.</p>
+      <a class="btn y" style="margin-top:10px" href="tel:+375298995886">Узнать стоимость</a>
+    </div>
+    <ol class="steps rv">
+      <li><div><b>Осмотр и диагностика</b><span>Находим реальную причину, а не меняем всё подряд.</span></div></li>
+      <li><div><b>Варианты и цена</b><span>Называем примерную итоговую стоимость до начала работ.</span></div></li>
+      <li><div><b>Ремонт на стенде и в боксе</b><span>Узлы проверяем на оборудовании мастерской.</span></div></li>
+      <li><div><b>Гарантия на работу</b><span>Берём обязательства за качество выполненного ремонта.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="offers">
+  <div class="wrap">
+    <div class="offer rv"><small>Для наших клиентов</small><h3>Бесплатная диагностика подвески</h3><p>Проверим подвеску и рулевую рейку, если ремонт будете делать у нас.</p></div>
+    <div class="offer rv"><small>После диагностики</small><h3>Скидка от 10% на ремонт подвески</h3><p>Действует на последующий ремонт подвески в нашей мастерской.</p><div class="note">Акции действуют только для клиентов, которые ремонтируются на нашем СТО.</div></div>
+  </div>
+</section>
+
+<section id="ceny">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Цены на работы</h2>
+      <p>Цены указаны «от», в белорусских рублях. Точную сумму назовём после осмотра.</p>
+    </div>
+    <div class="tabs rv" id="tabs">
+      <button class="on" data-t="p1">Подвеска</button>
+      <button data-t="p2">Тормоза</button>
+      <button data-t="p3">ТО</button>
+      <button data-t="p4">Выхлоп</button>
+      <button data-t="p5">Прочее</button>
+      <button data-t="p6">Кузов и антикор</button>
+    </div>
+    <ul class="prices on" id="p1">
+      <li><span>Диагностика подвески</span><b><small>от</small>20 р.</b></li>
+      <li><span>Замена ступичного подшипника передного</span><b><small>от</small>45 р.</b></li>
+      <li><span>Замена заднего ступичного подшипника, конусного</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена заднего ступичного подшипника, рядного</span><b><small>от</small>35 р.</b></li>
+      <li><span>Замена шаровой опоры</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена сайлентблока рычага</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена рычага подвески</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена заднего амортизатора (без пружины)</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена задней пружины</span><b><small>от</small>20 р.</b></li>
+      <li><span>Замена переднего амортизатора</span><b><small>от</small>35 р.</b></li>
+      <li><span>Замена передней пружины</span><b><small>от</small>35 р.</b></li>
+      <li><span>Перепрессовка сайлентблока</span><b><small>от</small>5 р.</b></li>
+      <li><span>Перепрессовка подшипника</span><b><small>от</small>10 р.</b></li>
+      <li><span>Замена тяги стабилизатора</span><b><small>от</small>10 р.</b></li>
+      <li><span>Замена пыльника штруса переднего</span><b><small>от</small>35 р.</b></li>
+      <li><span>Замена банки глушителя</span><b><small>от</small>25 р.</b></li>
+    </ul>
+    <ul class="prices" id="p2">
+      <li><span>Замена передних тормозных колодок</span><b><small>от</small>15 р.</b></li>
+      <li><span>Замена задних колодок (дисковых)</span><b><small>от</small>20 р.</b></li>
+      <li><span>Замена задних колодок (барабанных)</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена тормозных дисков (передних)</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена тормозных дисков (задних)</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена троса ручника</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена тормозной трубки</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена тормозного суппорта</span><b><small>от</small>30 р.</b></li>
+      <li><span>Замена переднего суппорта (1-поршневого)</span><b><small>от</small>40 р.</b></li>
+      <li><span>Замена заднего суппорта ручникового</span><b><small>от</small>60 р.</b></li>
+      <li><span>Замена 2-поршневого суппорта</span><b><small>от</small>70 р.</b></li>
+      <li><span>Замена 4-поршневого суппорта</span><b><small>от</small>90 р.</b></li>
+      <li><span>Замена тормозного цилиндра</span><b><small>от</small>30 р.</b></li>
+      <li><span>Разработка направляющей суппорта</span><b><small>от</small>5 р.</b></li>
+      <li><span>Снятие / установка тормозного суппорта</span><b><small>от</small>20 р.</b></li>
+      <li><span>Прокачка тормозной системы</span><b><small>от</small>15 р.</b></li>
+      <li><span>Замена тормозного шланга</span><b><small>от</small>20 р.</b></li>
+      <li><span>Развальцовка тормозной трубки</span><b><small>от</small>5 р.</b></li>
+      <li><span>Регулировка ручного тормоза</span><b><small>от</small>20 р.</b></li>
+    </ul>
+    <ul class="prices" id="p3">
+      <li><span>Замена масла ДВС + фильтра</span><b><small>от</small>15 р.</b></li>
+      <li><span>Замена воздушного фильтра</span><b><small>от</small>3 р.</b></li>
+      <li><span>Замена топливного фильтра</span><b><small>от</small>5 р.</b></li>
+      <li><span>Замена салонного фильтра</span><b><small>от</small>5 р.</b></li>
+      <li><span>Замена масла в редукторе (мосте)</span><b><small>от</small>10 р.</b></li>
+      <li><span>Замена масла в КПП</span><b><small>от</small>10 р.</b></li>
+      <li><span>Замена масла в КПП с поддоном</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена жидкости системы охлаждения</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена ремней навесного оборудования</span><b><small>от</small>15 р.</b></li>
+      <li><span>Замена ремня ГРМ</span><b><small>от</small>100 р.</b></li>
+      <li><span>Замена свечей бензинового ДВС, 4 шт.</span><b><small>от</small>15 р.</b></li>
+      <li><span>Замена свечей бензинового ДВС, 6 шт.</span><b><small>от</small>20 р.</b></li>
+    </ul>
+    <ul class="prices" id="p4">
+      <li><span>Замена гофры глушителя</span><b><small>от</small>45 р.</b></li>
+      <li><span>Замена банки глушителя</span><b><small>от</small>25 р.</b></li>
+      <li><span>Круговой сварной шов (соединение трубы)</span><b><small>от</small>25 р.</b></li>
+      <li><span>Замена приёмной трубы</span><b><small>от</small>50 р.</b></li>
+      <li><span>Замена резонатора</span><b><small>от</small>45 р.</b></li>
+      <li><span>Замена датчика лямбда-зонда</span><b><small>от</small>25 р.</b></li>
+    </ul>
+    <ul class="prices" id="p5">
+      <li><span>Замена сцепления</span><b><small>от</small>120 р.</b></li>
+      <li><span>Снятие / установка КПП без подрамника</span><b><small>от</small>120 р.</b></li>
+      <li><span>Снятие / установка КПП с подрамником</span><b><small>от</small>150 р.</b></li>
+      <li><span>Замена топливного бака</span><b><small>от</small>50 р.</b></li>
+      <li><span>Ремонт топливного бака стекловолокном</span><b><small>от</small>250 р.</b></li>
+      <li><span>Высверливание болта (срезание гайки)</span><b><small>от</small>20 р.</b></li>
+      <li><span>Ремонт закладных с прорезанием монтажного окна</span><b><small>от</small>40 р.</b></li>
+      <li><span>Токарные работы (1 нормо-час)</span><b><small>от</small>25 р.</b></li>
+      <li><span>Пескоструйная обработка деталей (1 нормо-час)</span><b><small>от</small>100 р.</b></li>
+    </ul>
+    <ul class="prices" id="p6">
+      <li><span>Антикоррозийная обработка днища и скрытых полостей</span><b><small>от</small>200 р.</b></li>
+      <li><span>Ремонт днища</span><b><small>от</small>50 р.</b></li>
+      <li><span>Ремонт арки крыла</span><b><small>от</small>100 р.</b></li>
+      <li><span>Ремонт порога</span><b><small>от</small>100 р.</b></li>
+    </ul>
+    <p class="fine">Покраску автомобилей мы не выполняем — только ремонт и подготовку кузова.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap two">
+    <div class="box rv">
+      <span class="halva">Халва</span>
+      <h3>Оплата картой «Халва»</h3>
+      <p>Услуги мастерской можно оплатить картой Халва, наличными или безналично.</p>
+    </div>
+    <div class="box rv">
+      <h3>Работаем по субподряду</h3>
+      <p>Ремонт делаем как с автомобилем, так и без него. Даём гарантию на выполненную работу.</p>
+      <a class="btn o" href="viber://chat?number=%2B375296110564">Обсудить в Viber</a>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="vakansii">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Работа в мастерской</h2>
+      <p>Хорошие условия труда, социальный пакет. Можно без опыта, если разбираетесь в устройстве автомобиля.</p>
+    </div>
+    <div class="vac">
+      <article class="rv"><h3>Слесарь по ремонту автомобилей</h3><p><b>Нужно:</b> знать устройство автомобиля, без вредных привычек. Опыт необязателен.</p><p><b>Делать:</b> подвеска, рулевое, тормоза, ТО, замена ремней и ГРМ.</p><p><b>Условия:</b> сдельно-прогрессивная оплата, соцпакет.</p></article>
+      <article class="rv"><h3>Токарь</h3><p><b>Нужно:</b> навыки работы на токарно-винторезных станках, желание зарабатывать. Опыт необязателен.</p><p><b>Делать:</b> обработка деталей на станке 16К20.</p><p><b>Условия:</b> достойная зарплата, соцпакет.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="kontakty">
+  <div class="wrap contact">
+    <div class="rv">
+      <h2>Привезите машину <em>или только узел</em></h2>
+      <div class="cta"><a class="btn y" href="tel:+375298995886">Позвонить →</a><a class="btn o" href="viber://chat?number=%2B375296110564">Viber</a></div>
+    </div>
+    <div class="rows rv">
+      <div><small>Адрес</small><b>Минск, ул. Уручская, 23/19</b></div>
+      <div><small>Телефоны</small><b>+375 29 899-58-86<br>+375 29 122-58-86</b></div>
+      <div><small>Viber</small><b>+375 29 611-05-64</b></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="stripe"></div>
+<footer><div class="wrap"><span>© АвтоГидроСистемы СТО, Минск</span><span>Свидетельство о включении в ГИР «Реестр бытовых услуг РБ» № 000000082960 от 25.11.2019</span></div></footer>
+
+<script>
+const hd=document.getElementById('hd');
+const f=()=>hd.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button,.prices').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+});
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
